@@ -1,0 +1,81 @@
+// Version: 1.0.0
+type Condition__1049399639 = {#at_least; #exactly; #no_more_than};
+type Data__361497190<K, V> = {var count : Nat__65659818; kvs : [var ?(K, V)]};
+type DateStr__328324513 = Text;
+type DiaryEntry__447881112 =
+  {
+    body : Text;
+    createdAt : Int;
+    date : DateStr__328324513;
+    title : ?Text;
+    updatedAt : Int;
+    userId : UserId__158757552
+  };
+type DiaryKey__619378376 = Text;
+type Difficulty__971497521 = {#easy; #hard; #medium};
+type HabitCompletion__1040107549 =
+  {
+    completed : Bool;
+    date : DateStr__328324513;
+    habitId : HabitId__651121228;
+    quantityValue : ?Nat
+  };
+type HabitId__651121228 = Nat;
+type Habit__911404419 =
+  {
+    category : ?Text;
+    condition : Condition__1049399639;
+    createdAt : Int;
+    difficulty : Difficulty__971497521;
+    id : HabitId__651121228;
+    name : Text;
+    quantity : ?Nat;
+    reminderTime : ?Text;
+    streakCount : Nat;
+    totalCompletions : Nat;
+    unit : ?Text
+  };
+type Internal__667405005<K, V> =
+  {children : [var ?Node__654264535<K, V>]; data : Data__361497190<K, V>};
+type Leaf__691445268<K, V> = {data : Data__361497190<K, V>};
+type Map__1067381339<K, V> = Map__214681750<K, V>;
+type Map__214681750<K, V> =
+  {var root : Node__654264535<K, V>; var size : Nat__65659818};
+type Map__985475219<K, V> = Map__1067381339<K, V>;
+type Nat__65659818 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__654264535<K, V> =
+  {#internal : Internal__667405005<K, V>; #leaf : Leaf__691445268<K, V>};
+type Rank__355681055 =
+  {#bronze; #diamond; #gold; #heroic; #platinum; #rizal; #silver};
+type UserId__158757552 = Text;
+type UserProfile__727191489 =
+  {
+    currentRank : Rank__355681055;
+    lastDecayDate : ?DateStr__328324513;
+    name : Text;
+    totalPoints : Nat;
+    userId : UserId__158757552
+  };
+actor {
+  stable completions :
+    {
+      var root : Node__654264535<Text, HabitCompletion__1040107549>;
+      var size : Nat__65659818
+    };
+  stable diaryStore :
+    {
+      var root : Node__654264535<DiaryKey__619378376, DiaryEntry__447881112>;
+      var size : Nat__65659818
+    };
+  stable habitStore :
+    {
+      habits : Map__985475219<HabitId__651121228, Habit__911404419>;
+      var nextId : Nat
+    };
+  stable users :
+    {
+      var root : Node__654264535<UserId__158757552, UserProfile__727191489>;
+      var size : Nat__65659818
+    }
+};

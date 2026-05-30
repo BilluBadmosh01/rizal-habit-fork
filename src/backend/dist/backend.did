@@ -1,0 +1,105 @@
+type UserProfileInput = 
+ record {
+   name: text;
+   userId: UserId;
+ };
+type UserProfile = 
+ record {
+   currentRank: Rank;
+   lastDecayDate: opt DateStr;
+   name: text;
+   totalPoints: nat;
+   userId: UserId;
+ };
+type UserId = text;
+type Rank = 
+ variant {
+   bronze;
+   diamond;
+   gold;
+   heroic;
+   platinum;
+   rizal;
+   silver;
+ };
+type HabitInput = 
+ record {
+   category: opt text;
+   condition: Condition;
+   difficulty: Difficulty;
+   name: text;
+   quantity: opt nat;
+   reminderTime: opt text;
+   unit: opt text;
+ };
+type HabitId = nat;
+type HabitCompletion = 
+ record {
+   completed: bool;
+   date: DateStr;
+   habitId: HabitId;
+   quantityValue: opt nat;
+ };
+type Habit = 
+ record {
+   category: opt text;
+   condition: Condition;
+   createdAt: int;
+   difficulty: Difficulty;
+   id: HabitId;
+   name: text;
+   quantity: opt nat;
+   reminderTime: opt text;
+   streakCount: nat;
+   totalCompletions: nat;
+   unit: opt text;
+ };
+type Difficulty = 
+ variant {
+   easy;
+   hard;
+   medium;
+ };
+type DiaryEntry = 
+ record {
+   body: text;
+   createdAt: int;
+   date: DateStr;
+   title: opt text;
+   updatedAt: int;
+   userId: UserId;
+ };
+type DateStr = text;
+type Condition = 
+ variant {
+   at_least;
+   exactly;
+   no_more_than;
+ };
+type CompletionInput = 
+ record {
+   date: DateStr;
+   habitId: HabitId;
+   quantityValue: opt nat;
+ };
+service : {
+  addCompletion: (input: CompletionInput, userId: opt UserId) ->
+   (opt HabitCompletion);
+  addHabit: (input: HabitInput) -> (Habit);
+  applyMonthlyDecay: (userId: UserId, todayDate: DateStr) ->
+   (opt UserProfile);
+  deleteDiaryEntry: (userId: UserId, date: DateStr) -> (bool);
+  deleteHabit: (id: HabitId) -> (bool);
+  getCompletion: (habitId: HabitId, date: DateStr) ->
+   (opt HabitCompletion) query;
+  getCompletions: (habitId: HabitId) -> (vec HabitCompletion) query;
+  getDiaryEntries: (userId: UserId) -> (vec DiaryEntry);
+  getDiaryEntry: (userId: UserId, date: DateStr) -> (opt DiaryEntry);
+  getHabit: (id: HabitId) -> (opt Habit) query;
+  getHabits: () -> (vec Habit) query;
+  getUserProfile: (userId: UserId) -> (opt UserProfile) query;
+  saveDiaryEntry: (userId: UserId, date: DateStr, title: opt text, body:
+   text) -> ();
+  updateHabit: (id: HabitId, input: HabitInput) -> (opt Habit);
+  updateUserProfile: (input: UserProfileInput) -> (UserProfile);
+}

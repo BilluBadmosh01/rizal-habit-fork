@@ -1,0 +1,22 @@
+{
+  "overview": "Rizal Habit is a modern habit tracker with To-Do list, Project Planner, Happiness Index mood tracking, and gamification ranking.",
+  "features": [
+    "Habit tracking with streaks and completion",
+    "To-Do list with priority levels and postpone-to-next-day",
+    "Project Planner with rich text editor and progress reports",
+    "Happiness Index mood tracking with 7-day and 30-day statistics",
+    "Gamification ranking system (Bronze to Rizal)",
+    "Daily diary writing",
+    "Multi-user support with local storage persistence"
+  ],
+  "category": "productivity",
+  "tags": [
+    "habit-tracker",
+    "to-do",
+    "productivity",
+    "gamification",
+    "mood-tracking",
+    "project-planner"
+  ],
+  "last_updated": "2026-05-30T01:59:31.767Z"
+}
